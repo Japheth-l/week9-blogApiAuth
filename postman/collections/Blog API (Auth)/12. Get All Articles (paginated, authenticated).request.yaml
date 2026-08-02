@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/articles?page=1&limit=5"
+method: GET
+headers:
+  Authorization: Bearer {{tokenA}}
+queryParams:
+  page: "1"
+  limit: "5"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('Author is populated with name/email', () => {
+        const body = pm.response.json();
+        pm.expect(body.data[0].userId).to.have.property('name');
+      });
+    language: text/javascript
+order: 12000

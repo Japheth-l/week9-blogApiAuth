@@ -1,0 +1,7 @@
+$kind: collection
+description: "Full test suite for the authenticated Blog API: signup, login, protected CRUD, ownership enforcement, pagination, and search."
+variables:
+  baseUrl: http://localhost:5003
+  tokenA: ""
+  tokenB: ""
+  articleId: ""

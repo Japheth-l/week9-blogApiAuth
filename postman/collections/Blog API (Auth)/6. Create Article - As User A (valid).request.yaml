@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/articles"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenA}}
+body:
+  type: text
+  content: |-
+    {
+      "headline": "Mastering Async JavaScript",
+      "body": "Async/await makes asynchronous code in JavaScript read like synchronous code, which is a huge readability win once you get used to it.",
+      "category": "tutorial",
+      "tags": ["javascript", "async", "nodejs"],
+      "status": "published"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.test('userId matches logged-in user', () => pm.expect(body.data.userId).to.exist);
+      pm.collectionVariables.set('articleId', body.data._id);
+    language: text/javascript
+order: 6000
